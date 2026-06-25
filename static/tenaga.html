@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AKIA - Akia Tenaga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quando&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/tenaga.css">
+</head>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <a href="/static/home.html" class="nav-logo">
+      <img src="/static/images/logo.png" alt="logo" class="logo-img">
+      <span>AKIA</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/static/home.html">home</a></li>
+      <li><a href="/static/catalog.html">catalog</a></li>
+      <li><a href="/static/tenaga.html">akia tenaga</a></li>
+      <li><a href="/static/history.html">history</a></li>
+    </ul>
+    <ul class="nav-links right">
+      <button class="btn-login">login</button>
+      <button class="cart-icon-btn" title="View cart" onclick="window.location.href='/static/keranjang.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </button>
+    </ul>
+  </nav>
+  <!-- HERO -->
+  <div class="tenaga-hero">
+    <h1>Akia Tenaga</h1>
+  </div>
+
+  <!-- MAIN -->
+  <div class="tenaga-body">
+
+    <!-- SIDEBAR STEPS -->
+    <aside class="sidebar">
+      <button class="step-btn active" data-step="1">Alamat</button>
+      <button class="step-btn pending" data-step="2">Konfirmasi pesanan</button>
+      <button class="step-btn pending" data-step="3">Pembayaran</button>
+    </aside>
+
+    <!-- FORM PANELS -->
+    <div class="form-panels">
+
+      <!-- PANEL 1 – Alamat -->
+      <div class="panel active" id="panel-1">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="contoh: Alif Kusuma"/>
+          </div>
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" id="tanggal" placeholder=""/>
+          </div>
+          <div class="form-group">
+            <label>Nomor Telepon</label>
+            <input type="tel" id="telepon" placeholder="contoh: 08123456789"/>
+          </div>
+          <div class="form-group">
+            <label>Alamat</label>
+            <input type="text" id="alamat" placeholder="contoh: Jl. Merdeka No. 123"/>
+          </div>
+          <div class="form-group full">
+            <label>Kebutuhan</label>
+            <input type="text" id="kebutuhan" placeholder="Jelaskan kebutuhan anda..."/>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-next" onclick="goToStep(2)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- PANEL 2 – Konfirmasi -->
+      <div class="panel" id="panel-2">
+        <div class="confirm-card">
+          <div class="confirm-title">Konfirmasi Pesanan</div>
+          <div class="confirm-row">
+            <span class="label">Nama Lengkap</span>
+            <span class="value" id="conf-nama">–</span>
+          </div>
+          <div class="confirm-row">
+            <span class="label">Tanggal</span>
+            <span class="value" id="conf-tanggal">–</span>
+          </div>
+          <div class="confirm-row">
+            <span class="label">Nomor Telepon</span>
+            <span class="value" id="conf-telepon">–</span>
+          </div>
+          <div class="confirm-row">
+            <span class="label">Alamat</span>
+            <span class="value" id="conf-alamat">–</span>
+          </div>
+          <div class="confirm-row">
+            <span class="label">Kebutuhan</span>
+            <span class="value" id="conf-kebutuhan">–</span>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goToStep(1)">← Kembali</button>
+          <button class="btn-next" onclick="goToStep(3)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- PANEL 3 – Pembayaran -->
+      <div class="panel" id="panel-3">
+        <div class="pay-step">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <div class="step-title">Melakukan Pembayaran</div>
+          </div>
+          <div class="step-body">
+            <strong>Via Transfer (BCA)</strong>
+            566 703 7072<br/>
+            a.n Alif Ramadhan Kusuma
+            <strong style="margin-top:16px;">Via Gopay</strong>
+            +62 881 131 3737<br/>
+            a.n Alif Ramadhan Kusuma
+          </div>
+        </div>
+        <div class="pay-step">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <div class="step-title">Kirim Bukti Pembayaran</div>
+          </div>
+          <div class="step-body">
+            <a href="https://wa.me/628811313737" target="_blank">wa.me/628811313737</a>
+            <div class="note">*kami mengupdate status pesanan 3 jam sekali</div>
+          </div>
+        </div>
+        <div class="total-row">
+          <span>Biaya Uang Muka Layanan</span>
+          <strong>Rp. 50.000</strong>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="goToStep(2)">← Kembali</button>
+          <button class="btn-next" onclick="submitOrder()">Pesan Sekarang ✓</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-screen" id="success-screen">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h2>Pesanan Berhasil!</h2>
+        <p>Tenaga kami akan segera menghubungi kamu dan tiba di alamat yang kamu berikan. Terima kasih telah menggunakan AKIA!</p>
+        <br/>
+        <a href="/static/home.html" class="btn-next" style="text-decoration:none; margin-top:12px;">Kembali ke Home</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/tenaga.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AKIA - Kebutuhan Rumah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quando&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/home.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <a href="/static/home.html" class="nav-logo">
+      <img src="/static/images/logo.png" alt="logo" class="logo-img">
+      <span>AKIA</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/static/home.html">home</a></li>
+      <li><a href="/static/catalog.html">catalog</a></li>
+      <li><a href="/static/tenaga.html">akia tenaga</a></li>
+      <li><a href="/static/history.html">history</a></li>
+    </ul>
+    <ul class="nav-links right">
+      <button class="btn-login">login</button>
+      <button class="cart-icon-btn" title="View cart" onclick="window.location.href='/static/keranjang.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </button>
+    </ul>
+  </nav>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="/static/images/hero.png" alt="AKIA" class="hero-img">
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Kebutuhan Rumah? AKIA solusinya!</p>
+      <h1 class="hero-title">
+        If you need something <br> 
+        AKIA always beside you</h1>
+      <p class="hero-sub">Bingung mau beli barang apa untuk kebutuhan rumahmu? Hubungi kami sekarang!</p>
+      <a href="https://wa.me/628811313737" class="btn-contact">contact us</a>
+    </div>
+  </section>
+
+  <!-- CATALOG BEST SELLER -->
+  <section class="catalog-section">
+    <h2 class="section-title">Catalog Best Seller</h2>
+    <div class="product-grid" id="productGrid">
+      <div class="product-card">
+        <div class="product-img">
+          <img src="/static/images/tang.png" alt="Tang Kombi"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Tang Kombi</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.5 (120 reviews)</div>
+            <div class="product-price">Rp. 33.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="/static/images/centong.png" alt="Centong Nasi"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Centong Nasi</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.8 (100 reviews)</div>
+            <div class="product-price">Rp. 3.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="/static/images/kemoceng.png" alt="Kemoceng Kuda"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Kemoceng Kuda</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.6 (110 reviews)</div>
+            <div class="product-price">Rp. 330.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="/static/images/obeng.png" alt="Obeng ALFRIM"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Obeng ALFRIM + 12in</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.5 (122 reviews)</div>
+            <div class="product-price">Rp. 30.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="/static/images/palu.png" alt="Palu Kambing"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Palu Kambing</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.7 (56 reviews)</div>
+            <div class="product-price">Rp. 38.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="/static/images/pel.png" alt="Pel Dragon Besar"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Pel Dragon Besar</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 5 (140 reviews)</div>
+            <div class="product-price">Rp. 29.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="/static/images/lem.png" alt="Lem Korea"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Lem Korea</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.5 (69 reviews)</div>
+            <div class="product-price">Rp. 8.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="/static/images/tespen.png" alt="Tespen Tekiro"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Tespen Tekiro</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.7 (96 reviews)</div>
+            <div class="product-price">Rp. 66.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="/static/images/sapu.png" alt="Sapu Ijuk"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Sapu Ijuk</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.7 (200 reviews)</div>
+            <div class="product-price">Rp. 25.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2 class="cta-title">Check our catalog page for more!</h2>
+    <div class="cta-right">
+      <a href="/static/catalog.html" class="btn-catalog">
+        Catalog
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER / ABOUT US -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-heading">About Us</div>
+
+      <div class="footer-col">
+        <h4>Who we are</h4>
+        <p>Kita adalah pelopor toserba masa kini yang menyediakan berbagai macam barang kebutuhan sehari hari sekaligus jasa layanan praktis dalam satu atap untuk mendukung gaya hidupmu yang dinamis.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Why choose us</h4>
+        <p>Produk super lengkap, harga jujur, pilihan pembayaran digital yang gampang banget, dan staf helpful tanpa bikin risih. Pokoknya belanja ini-itu disini anti ribet.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Mission</h4>
+        <p>Bikin hari-harimu lebih gampang dengan nyediain semua barang dan jasa yang kamu butuhin di satu tempat, biar kamu hemat waktu dan tenaga.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Team</h4>
+        <p>Tim muda yang up-to-date sama tren dan ngerti banget kebutuhan gaya hidup pelanggan masa kini. Kita kerja bareng biar pengalaman belanjamu fun dan effortless.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Values</h4>
+        <p>Kita memegang nilai kenyamanan user, kualitas produk, dan pelayanan yang cepat tanggap. Kita ingin setiap pengunjung selalu ngerasa welccome dan puas.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Promise</h4>
+        <p>Kita berjanji akan selalu memberi pengalaman belanja yang mudah, aman, dan responsif. </p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 AKIA. All rights reserved.</div>
+  </footer>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/home.js"></script>
+</body>
+</html>

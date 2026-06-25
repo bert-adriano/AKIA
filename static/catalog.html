@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AKIA - Catalog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quando&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/catalog.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <a href="/static/home.html" class="nav-logo">
+      <img src="/static/images/logo.png" alt="logo" class="logo-img">
+      <span>AKIA</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/static/home.html">home</a></li>
+      <li><a href="/static/catalog.html">catalog</a></li>
+      <li><a href="/static/tenaga.html">akia tenaga</a></li>
+      <li><a href="/static/history.html">history</a></li>
+    </ul>
+    <ul class="nav-links right">
+      <button class="btn-login">login</button>
+      <button class="cart-icon-btn" title="View cart" onclick="window.location.href='/static/keranjang.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </button>
+    </ul>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <div class="catalog-hero">
+    <h1>Catalog</h1>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-bar">
+    <button class="filter-tab active" data-filter="all">All</button>
+    <button class="filter-tab" data-filter="men">Men</button>
+    <button class="filter-tab" data-filter="women">Women</button>
+    <button class="cart-icon-btn" title="View cart" onclick="window.location.href='/static/keranjang.html'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- PRODUCT GRID -->
+  <section class="catalog-section">
+    <div class="product-grid" id="productGrid">
+
+      <div class="product-card" data-category="men">
+        <div class="product-img">
+          <img src="/static/images/tang.png" alt="Tang Kombi"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Tang Kombi</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.5 (120 reviews)</div>
+            <div class="product-price">Rp. 33.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <div class="product-img">
+          <img src="/static/images/centong.png" alt="Centong Nasi"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Centong Nasi</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.8 (100 reviews)</div>
+            <div class="product-price">Rp. 3.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <div class="product-img">
+          <img src="/static/images/kemoceng.png" alt="Kemoceng Kuda"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Kemoceng Kuda</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.6 (110 reviews)</div>
+            <div class="product-price">Rp. 13.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="men">
+        <div class="product-img">
+          <img src="/static/images/obeng.png" alt="Obeng ALFRIM"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Obeng ALFRIM + 12in</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.5 (120 reviews)</div>
+            <div class="product-price">Rp. 30.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="men">
+        <div class="product-img">
+          <img src="/static/images/palu.png" alt="Palu Kambing"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Palu Kambing</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.7 (56 reviews)</div>
+            <div class="product-price">Rp. 38.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <div class="product-img">
+          <img src="/static/images/pel.png" alt="Pel Dragon Besar"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Pel Dragon Besar</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 5 (140 reviews)</div>
+            <div class="product-price">Rp. 29.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <div class="product-img">
+          <img src="/static/images/lem.png" alt="Lem Korea"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Lem Korea</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.5 (69 reviews)</div>
+            <div class="product-price">Rp. 8.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="men">
+        <div class="product-img">
+          <img src="/static/images/tespen.png" alt="Tespen Tekiro"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Tespen Tekiro</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.7 (96 reviews)</div>
+            <div class="product-price">Rp. 66.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <div class="product-img">
+          <img src="/static/images/sapu.png" alt="Sapu Ijuk"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Sapu Ijuk</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.7 (200 reviews)</div>
+            <div class="product-price">Rp. 25.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <div class="product-img">
+          <img src="/static/images/sodet.png" alt="Sodet"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Sodet</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.5 (70 reviews)</div>
+            <div class="product-price">Rp. 13.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <div class="product-img">
+          <img src="/static/images/sodet.png" alt="Sodet"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Sodet</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.5 (70 reviews)</div>
+            <div class="product-price">Rp. 13.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <div class="product-img">
+          <img src="/static/images/sodet.png" alt="Sodet"/>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Sodet</div>
+          <div class="product-meta">
+            <div class="product-rating"><span class="star">★</span> 4.5 (70 reviews)</div>
+            <div class="product-price">Rp. 13.000</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-cart">add to chart</button>
+            <button class="btn-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="empty-state" id="emptyState">No products found in this category.</div>
+    </div>
+  </section>
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/catalog.js"></script>
+</body>
+</html>

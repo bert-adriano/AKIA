@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AKIA – Pembayaran</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quando&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/pembayaran.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <a href="/static/home.html" class="nav-logo">
+      <img src="/static/images/logo.png" alt="logo" class="logo-img">
+      <span>AKIA</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/static/home.html">home</a></li>
+      <li><a href="/static/catalog.html">catalog</a></li>
+      <li><a href="/static/tenaga.html">akia tenaga</a></li>
+      <li><a href="/static/history.html">history</a></li>
+    </ul>
+    <ul class="nav-links right">
+      <button class="btn-login">login</button>
+      <button class="cart-icon-btn" title="View cart" onclick="window.location.href='/static/keranjang.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </button>
+    </ul>
+  </nav>
+
+  <!-- BODY -->
+  <div class="pay-hero">
+    <h1>Pembayaran</h1>
+  </div>
+  <div class="pay-body">
+
+    <!-- ALAMAT PENGIRIMAN -->
+    <div class="section-label">
+      <svg viewBox="0 0 24 24" fill="var(--warm-brown)" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+      Alamat Pengiriman
+    </div>
+
+    <div class="alamat-row">
+      <div class="alamat-name" id="dispName">Nama & No.Telp</div>
+      <div class="alamat-detail" id="dispAlamat">Alamat lengkap...</div>
+      <button class="btn-ubah" onclick="openModal()">Ubah<br/>alamat</button>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- PRODUK DIPESAN -->
+    <table class="produk-table">
+      <thead>
+        <tr>
+          <th>Produk Dipesan</th>
+          <th>Harga Satuan</th>
+          <th>Jumlah</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="orderItems">
+        <!-- filled by JS -->
+      </tbody>
+    </table>
+
+    <hr class="divider"/>
+
+    <!-- BOTTOM: Instructions + Summary -->
+    <div class="bottom-grid">
+
+      <!-- LEFT -->
+      <div>
+        <div class="pay-step">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <div class="step-title">Melakukan Pembayaran</div>
+          </div>
+          <div class="step-body">
+            <strong>Via Transfer (BCA)</strong>
+            566 703 7072<br/>
+            a.n Alif Ramadhan Kusuma
+            <strong style="margin-top:16px;">Via Gopay</strong>
+            +62 881 131 3737<br/>
+            a.n Alif Ramadhan Kusuma
+          </div>
+        </div>
+
+        <div class="pay-step">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <div class="step-title">Kirim Bukti Pembayaran</div>
+          </div>
+          <div class="step-body">
+            <a href="https://wa.me/628811313737" target="_blank">wa.me/628811313737</a>
+            <div class="note">*kami mengupdate status pesanan 3 jam sekali</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="pay-summary">
+        <div class="summary-row">
+          <span class="s-label">Subtotal Pesanan</span>
+          <span class="s-val" id="subtotalPesanan">Rp. 0</span>
+        </div>
+        <div class="summary-row">
+          <span class="s-label">Subtotal Pengiriman</span>
+          <span class="s-val">Rp. 5.000</span>
+        </div>
+        <div class="summary-row">
+          <span class="s-label">Discount</span>
+          <span class="s-val discount">-Rp. 5.000</span>
+        </div>
+        <div class="summary-row total-row">
+          <span class="s-label">Total Pembayaran</span>
+          <span class="s-val" id="totalBayar">Rp. 0</span>
+        </div>
+
+        <div class="confirm-wrap">
+          <button class="btn-confirm" onclick="confirmOrder()">Konfirmasi Pesanan ✓</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL UBAH ALAMAT -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <h3>Ubah Alamat Pengiriman</h3>
+      <input type="text" id="inputNama" placeholder="Nama & Nomor Telepon" value=""/>
+      <textarea id="inputAlamat" placeholder="Alamat lengkap..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Batal</button>
+        <button class="btn-save" onclick="saveAlamat()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">✓ Pesanan dikonfirmasi! Silakan kirim bukti pembayaran.</div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/pembayaran.js"></script>
+</body>
+</html>

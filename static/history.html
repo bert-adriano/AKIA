@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AKIA - History</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quando&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/history.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <a href="/static/home.html" class="nav-logo">
+      <img src="/static/images/logo.png" alt="logo" class="logo-img">
+      <span>AKIA</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/static/home.html">home</a></li>
+      <li><a href="/static/catalog.html">catalog</a></li>
+      <li><a href="/static/tenaga.html">akia tenaga</a></li>
+      <li><a href="/static/history.html" class="active">history</a></li>
+    </ul>
+    <ul class="nav-links right">
+      <button class="btn-login">login</button>
+      <button class="cart-icon-btn" title="View cart" onclick="window.location.href='/static/keranjang.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </button>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="history-hero">
+    <h1>History</h1>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="history-body">
+
+    <!-- Login prompt (no spinner, no API calls) -->
+    <div id="loginCard" class="state-card login-card" hidden>
+      <p>Silakan login menggunakan Google untuk melihat riwayat Anda.</p>
+      <button class="btn-beli" onclick="API.login()">Login Google</button>
+    </div>
+
+    <!-- Main app (logged in) -->
+    <div id="historyApp" hidden>
+
+      <!-- Tabs -->
+      <div class="history-tabs" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="orders" aria-selected="true">
+          Riwayat Belanja
+        </button>
+        <button class="tab-btn" role="tab" data-tab="bookings" aria-selected="false">
+          Booking Jasa
+        </button>
+      </div>
+
+      <!-- Tab: Riwayat Belanja -->
+      <div id="panelOrders" class="tab-panel active" role="tabpanel">
+        <div id="ordersLoading" class="state-loading" hidden>
+          <div class="spinner"></div>
+          <span>Memuat riwayat belanja...</span>
+        </div>
+        <div id="ordersError" class="state-card state-error" hidden>
+          <p id="ordersErrorMsg">Gagal mengambil data pesanan.</p>
+          <button class="btn-beli" onclick="loadOrders()">Coba Lagi</button>
+        </div>
+        <div id="ordersEmpty" class="state-card" hidden>
+          <p>Belum ada pesanan.</p>
+        </div>
+        <div id="ordersContainer"></div>
+
+        <div class="pay-steps-wrap">
+          <div class="pay-step">
+            <div class="step-header">
+              <div class="step-num">1</div>
+              <div class="step-title">Melakukan Pembayaran</div>
+            </div>
+            <div class="step-body">
+              <strong>Via Transfer (BCA)</strong>
+              566 703 7072<br/>
+              a.n Alif Ramadhan Kusuma
+              <strong style="margin-top:16px;">Via Gopay</strong>
+              +62 881 131 3737<br/>
+              a.n Alif Ramadhan Kusuma
+            </div>
+          </div>
+          <div class="pay-step">
+            <div class="step-header">
+              <div class="step-num">2</div>
+              <div class="step-title">Kirim Bukti Pembayaran</div>
+            </div>
+            <div class="step-body">
+              <a href="https://wa.me/628811313737" target="_blank">wa.me/628811313737</a>
+              <div class="note">*kami mengupdate status pesanan 3 jam sekali</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Booking Jasa -->
+      <div id="panelBookings" class="tab-panel" role="tabpanel" hidden>
+        <div id="bookingsLoading" class="state-loading" hidden>
+          <div class="spinner"></div>
+          <span>Memuat riwayat booking...</span>
+        </div>
+        <div id="bookingsError" class="state-card state-error" hidden>
+          <p id="bookingsErrorMsg">Gagal mengambil data booking.</p>
+          <button class="btn-beli" onclick="loadBookings()">Coba Lagi</button>
+        </div>
+        <div id="bookingsEmpty" class="state-card empty-booking" hidden>
+          <svg class="empty-illus" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="56" fill="#EDE3CC"/>
+            <path d="M40 78V52l20-12 20 12v26" stroke="#6B3F1E" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="52" y="62" width="16" height="16" rx="2" fill="#C9A96E"/>
+            <circle cx="85" cy="38" r="10" fill="#6B3F1E" opacity="0.2"/>
+          </svg>
+          <p>Belum ada booking jasa.</p>
+          <a href="/static/tenaga.html" class="btn-beli">Pesan Tukang</a>
+        </div>
+        <div id="bookingsContainer"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RATING MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <h3>Beri Nilai</h3>
+      <div class="modal-product-name" id="modalProductName"></div>
+      <div class="stars" id="starRow">
+        <button class="star-btn" data-val="1" onclick="setRating(1)">★</button>
+        <button class="star-btn" data-val="2" onclick="setRating(2)">★</button>
+        <button class="star-btn" data-val="3" onclick="setRating(3)">★</button>
+        <button class="star-btn" data-val="4" onclick="setRating(4)">★</button>
+        <button class="star-btn" data-val="5" onclick="setRating(5)">★</button>
+      </div>
+      <textarea placeholder="Tulis ulasan kamu (opsional)..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Batal</button>
+        <button class="btn-submit" onclick="submitRating()">Kirim</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/history.js"></script>
+</body>
+</html>
