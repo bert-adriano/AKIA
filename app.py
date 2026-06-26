@@ -32,6 +32,8 @@ BASE_DIR = Path(__file__).resolve().parent
 
 def create_app():
     app = Flask(__name__, static_folder="static", static_url_path="/static")
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
     app.config.update(
         SECRET_KEY=SECRET_KEY,
         DATABASE=DATABASE,
@@ -64,6 +66,10 @@ def create_app():
     @app.route("/")
     def index():
         return redirect("/static/home.html")
+
+    @app.route("/health")
+    def health():
+        return {"status": "ok"}, 200
 
     @app.route("/admin")
     def admin():
